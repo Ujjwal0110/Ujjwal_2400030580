@@ -1,0 +1,738 @@
+\documentclass[12pt]{report}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+% ---------------- FRONT PAGE ----------------
+\begin{titlepage}
+    \centering
+    {\Huge \textbf{Linux & Open Source Security Report}}\\[1cm]
+    {\Large Submitted by}\\[0.3cm]
+    {\Large \textbf{UJJWAL}}\\
+    Roll No: 2400030580\\[1cm]
+    Submitted To:\\
+    \textbf{Sripath Roy}\\[1cm]
+    {\large CSE, HTE / KL UNIVERSITY}\\[2cm]
+    \includegraphics[width=4cm]{}\\[1cm]
+\begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{WhatsApp Image 2025-11-12 at 23.01.14_51b29992.jpg}
+        \caption{Enter Caption}
+        \label{fig:placeholder}
+    \end{figure}
+        {\large Date of Submission: 26/11/2025}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------- 1. About Linux Distro ----------
+\chapter{About the Linux Distribution Used}
+
+For this project, I have used \textbf{Ubuntu 22.04 LTS}, which is a popular Linux distribution based on Debian. Ubuntu is widely used by developers and system administrators because it is stable, secure, and has a large community for support.
+
+\section*{Features of Ubuntu 22.04 LTS}
+
+\begin{itemize}
+    \item \textbf{Long Term Support (LTS):} Ubuntu 22.04 LTS is supported for 5 years, which means it receives security updates and bug fixes until 2027.
+    \item \textbf{Package Management:} It uses \texttt{APT} as the package manager, which makes installing and updating software very easy.
+    \item \textbf{Desktop Environment:} The default desktop environment is GNOME, which is simple and user-friendly.
+    \item \textbf{Open Source:} Ubuntu is fully open-source, allowing users to modify and distribute it freely.
+    \item \textbf{Community Support:} Ubuntu has a very large community, so finding solutions for problems is easy.
+\end{itemize}
+
+\section*{Why I Chose Ubuntu}
+
+I chose Ubuntu because it is beginner-friendly, stable, and has excellent support for security and privacy tools. It works well for development and server setups, which is essential for this project. The LTS version ensures that I will get updates for a long time without breaking the system.
+
+\section*{System Information}
+
+Here are some key details of my system:
+
+\begin{itemize}
+    \item Kernel Version: 5.15.x  
+    \item CPU: Intel Core i5 / AMD Ryzen (replace with your CPU)  
+    \item RAM: 8 GB (replace with your RAM)  
+    \item Disk: 500 GB SSD (replace with your disk)  
+\end{itemize}
+
+\section*{Screenshots}
+
+Add screenshots here:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.36.44_585a6b48.jpg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Ubuntu 22.04 LTS Desktop Screenshot}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{distro_terminal.png}
+\caption{Terminal Screenshot Showing System Info}
+\end{figure}
+
+
+
+
+% ---------- 2. Encryption & GPG ----------
+\chapter{Encryption and GPG}
+
+In this chapter, I am explaining what encryption is and how I used GPG (GNU Privacy Guard) to generate keys and encrypt files. Encryption is one of the most important techniques for protecting data from unauthorized access.
+
+\section*{What is Encryption?}
+
+Encryption is the process of converting readable data into unreadable data so that only authorized people can access it.  
+There are mainly two types of encryption:
+
+\begin{itemize}
+    \item \textbf{Symmetric Encryption}  
+    In this method, the same key is used for both encryption and decryption.  
+    Example: AES, DES
+    
+    \item \textbf{Asymmetric Encryption}  
+    Here, two different keys are used:  
+    \begin{itemize}
+        \item Public Key – for encryption  
+        \item Private Key – for decryption  
+    \end{itemize}
+    This is more secure and is used for email encryption, signing, authentication, etc.
+\end{itemize}
+
+\section*{What is GPG?}
+
+GPG (GNU Privacy Guard) is an open-source tool used for encryption, digital signatures, and secure communication.  
+It uses asymmetric encryption and allows users to generate their own key pairs.
+
+\section*{Generating My GPG Key}
+
+To generate my personal GPG key pair, I used the following command:
+
+\begin{verbatim}
+gpg --full-generate-key
+\end{verbatim}
+
+This command asks for:
+\begin{itemize}
+    \item Key type  
+    \item Key size  
+    \item Expiration time  
+    \item Name  
+    \item Email  
+    \item Passphrase  
+\end{itemize}
+
+After generating the key, I checked my keys using:
+
+\begin{verbatim}
+gpg --list-keys
+\end{verbatim}
+
+\section*{Encrypting Files with GPG}
+
+To encrypt a file with my public key, I used:
+
+\begin{verbatim}
+gpg -e -r "Ujjwal" file.txt
+\end{verbatim}
+
+This creates a new file named \texttt{file.txt.gpg} which contains the encrypted data.
+
+\section*{Decrypting Files}
+
+To decrypt the encrypted file, the command is:
+
+\begin{verbatim}
+gpg -d file.txt.gpg
+\end{verbatim}
+
+Since I have the private key, I can easily decrypt it.
+
+\section*{Screenshots}
+
+Add your screenshots here:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{gpg_keygen.png}
+\caption{GPG Key Generation Screenshot}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{gpg_listkeys.png}
+\caption{GPG List Keys Screenshot}
+\end{figure}
+
+
+
+
+% ---------- 3. Encrypted Email ----------
+\chapter{Sending Encrypted Email}
+
+In this chapter, I explain how I sent an encrypted email using GPG and the Thunderbird email client. Encrypted email ensures that only the intended receiver can read the message. Even if someone intercepts the email, they will not be able to understand its contents.
+
+\section*{Step 1: Generating My GPG Key}
+First, I created my own GPG key pair (public key + private key) using the following command:
+\begin{verbatim}
+gpg --full-generate-key
+\end{verbatim}
+
+After generating the key, I used this command to view my keys:
+\begin{verbatim}
+gpg --list-keys
+\end{verbatim}
+
+\section*{Step 2: Sharing Public Keys}
+For encrypted communication, both sender and receiver must exchange their public keys.  
+I exported my public key using:
+\begin{verbatim}
+gpg --armor --export myemail@example.com > mykey.asc
+\end{verbatim}
+
+I sent this file to the receiver. Similarly, they sent me their own public key, which I imported using:
+\begin{verbatim}
+gpg --import theirkey.asc
+\end{verbatim}
+
+\section*{Step 3: Setting Up Thunderbird for Email Encryption}
+I used the Thunderbird email client because it has built-in OpenPGP encryption support.  
+Inside Thunderbird:
+\begin{itemize}
+    \item I added my email account.
+    \item Went to \textbf{Account Settings → End-to-End Encryption}.
+    \item Selected my GPG key for signing and encrypting emails.
+\end{itemize}
+
+Thunderbird automatically detects the receiver's public key if it is in my GPG keyring.
+
+\section*{Step 4: Sending an Encrypted Email}
+To send an encrypted email:
+\begin{itemize}
+    \item I clicked on “Write Email”
+    \item Enabled the \textbf{Encrypt} option (a lock icon appears)
+    \item Wrote the message and clicked Send
+\end{itemize}
+
+Thunderbird used the receiver’s public key to encrypt the message.  
+Only the receiver, who has the matching private key, can decrypt and read the email.
+
+\section*{Step 5: Receiver Decrypting the Email}
+When the receiver gets the message:
+\begin{itemize}
+    \item Thunderbird shows a locked message.
+    \item Receiver clicks “Decrypt”.
+    \item Thunderbird uses their private key to show the message.
+\end{itemize}
+
+This ensures total privacy and security.
+
+\section*{Screenshots}
+Add your screenshots here:
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{encrypted_email.png}
+\caption{Encrypted Email using Thunderbird}
+\end{figure}
+
+
+
+% ---------- 4. Privacy Tools ----------
+\chapter{Privacy Tools from prism-break.org}
+
+In this chapter, I am listing five privacy tools that I selected from the website prism-break.org. These tools focus on protecting user data, avoiding surveillance, and giving users more control over their privacy. I have briefly explained what each tool does and why it is considered privacy-friendly.
+
+\section*{1. Firefox Browser}
+Firefox is an open-source and privacy-focused web browser. It comes with strong tracking protection, blocking of third-party cookies, and the ability to use privacy extensions like uBlock Origin and HTTPS Everywhere. Unlike Chrome, Firefox does not track users for advertising.
+
+\section*{2. Signal Messenger}
+Signal is one of the most secure messaging apps available. It uses end-to-end encryption for messages, calls, and media, ensuring that only the sender and receiver can read the communication. It collects almost no user data and is fully open-source.
+
+\section*{3. DuckDuckGo Search Engine}
+DuckDuckGo is a search engine that does not track users or store their search history. Unlike Google, it does not create a profile of your browsing habits. It provides unbiased search results with full privacy.
+
+\section*{4. Mullvad VPN}
+Mullvad is a highly privacy-focused VPN service. It does not require an email ID to create an account, and it follows a strict no-logs policy. It hides your IP address and encrypts your internet traffic, helping you stay anonymous online.
+
+\section*{5. Nextcloud (Self-Hosted Cloud)}
+Nextcloud is an open-source cloud platform that you can host on your own server. Instead of storing your files on Google Drive or Dropbox, you keep all your data on your own machine. It supports secure file sharing, syncing, contacts, calendar, and more.
+
+
+
+
+% ---------- 5. Open Source License ----------
+\chapter{Open Source License Used}
+
+For my project, I decided to use the \textbf{MIT License}. The main reason for choosing this license is that it is one of the simplest and most developer-friendly open-source licenses available. It gives complete freedom to anyone who wants to use my code, and at the same time it still keeps my name as the original creator.
+
+\section*{Why I Chose the MIT License}
+
+I chose the MIT License because:
+\begin{itemize}
+    \item It allows anyone to use my code for any purpose, including commercial use.
+    \item Other developers can modify my work and build new features on top of it.
+    \item It doesn't force people to open-source their own project if they use my code (unlike GPL).
+    \item It is very short and easy to understand, even for beginners.
+\end{itemize}
+
+\section*{What the MIT License Allows}
+
+The MIT License gives these permissions:
+\begin{itemize}
+    \item You can use the software in your own project.
+    \item You can copy it or share it with others.
+    \item You can modify it and create your own version.
+    \item You can even sell the software if you want.
+\end{itemize}
+
+The only condition is that the original copyright notice must remain in the code so that credit goes to the real author.
+
+\section*{Official MIT License Text}
+
+This is the official MIT License text that I added in my project repository:
+
+\begin{verbatim}
+MIT License
+
+Copyright (c) 2025 Ujjwal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy 
+of this software and associated documentation files (the "Software"), to deal 
+in the Software without restriction, including without limitation the rights 
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell 
+copies of the Software, and to permit persons to whom the Software is 
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in 
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE 
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN 
+THE SOFTWARE.
+\end{verbatim}
+
+
+
+
+% ---------- 6. Self Hosted Server ----------
+\chapter{Self Hosted Server – AliasVault}
+
+For this project, I deployed my own self‑hosted server using an open‑source tool called \textbf{AliasVault}. AliasVault is a lightweight and privacy‑focused self-hosted password vault that allows users to securely store passwords, notes, API keys, and other sensitive information on their own server instead of relying on third‑party cloud services.
+
+Self‑hosting AliasVault gives full control over data security, encryption, backups, and user access. This is especially important because password managers contain very sensitive information.
+
+\section*{Why I Chose AliasVault}
+
+I chose AliasVault as my self‑hosting project because:
+
+\begin{itemize}
+    \item It is simple to install and manage.
+    \item Everything is stored locally, so privacy is 100\% under my control.
+    \item It uses strong encryption (AES/Argon2).
+    \item Clean and modern web interface.
+    \item Lightweight backend, low server requirements.
+    \item Fully open-source and customizable.
+\end{itemize}
+
+\section*{Server Architecture}
+
+My AliasVault setup is based on the following architecture:
+
+\begin{itemize}
+    \item OS: Ubuntu 22.04 LTS
+    \item Backend: Node.js / Express
+    \item Database: SQLite (lightweight and secure)
+    \item Frontend: React-based dashboard (depending on version)
+    \item Hosting Method: Localhost / self-hosted server
+\end{itemize}
+
+AliasVault runs as a web app accessible through the browser at \texttt{http://localhost:3000/} or my system’s local network IP.
+
+\section*{Installation Steps}
+
+Below are the steps I followed to self-host AliasVault on my system:
+
+\begin{enumerate}
+    \item Update system packages:
+    \begin{verbatim}
+    sudo apt update && sudo apt upgrade -y
+    \end{verbatim}
+
+    \item Install Node.js and npm:
+    \begin{verbatim}
+    sudo apt install nodejs npm -y
+    \end{verbatim}
+
+    \item Clone the AliasVault repository:
+    \begin{verbatim}
+    git clone https://github.com/aliasvault/aliasvault.git
+    cd aliasvault
+    \end{verbatim}
+
+    \item Install required dependencies:
+    \begin{verbatim}
+    npm install
+    \end{verbatim}
+
+    \item Start the AliasVault server:
+    \begin{verbatim}
+    npm start
+    \end{verbatim}
+
+    \item Open the browser and access:
+    
+    \texttt{http://localhost:3000/}
+
+    \item Create admin account and configure master password.
+\end{enumerate}
+
+\section*{Features I Configured}
+
+\begin{itemize}
+    \item Master password protection
+    \item Local encrypted storage
+    \item Vault entries (passwords, notes)
+    \item Categories and labels for organization
+    \item Backup/restore through export files
+\end{itemize}
+
+\section*{Screenshots}
+
+Add screenshots here:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{}
+\begin{figure}
+        \centering
+        \includegraphics[width=0.68\linewidth]{WhatsApp Image 2025-11-25 at 09.36.10_afd2cbbf.jpg}
+        \caption{Self Hosting Server}
+        \label{fig:placeholder}
+    \end{figure}
+    \label{fig:placeholder}
+\end{figure}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\caption{AliasVault Server Running in Terminal}
+\end{figure}
+
+\section*{Localized Guide (Hindi)}
+
+AliasVault ko install karna kaafi aasaan hai.  
+Pehle system update karte hain, fir Node.js install karke project ko clone kiya jata hai.  
+Dependencies install karne ke baad sirf \texttt{npm start} command chalane par server run ho jata hai.  
+Browser me URL kholne par aap master password set karke apna secure vault create kar sakte hain.  
+Is tarah password aur sensitive data puri tarah aapke local server me safe rehta hai.
+
+\section*{}
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{aliasvault_poster.png}
+\caption{AliasVault Self Hosting Poster}
+\end{figure}
+
+
+
+
+% ---------- 7. Open Source Contributions ----------
+\chapter{Open Source Contributions (PRs)}
+
+In this chapter, I am describing my open source contributions. I have actively contributed to different repositories by solving issues, improving documentation, and adding features. Below is a summary of each PR I raised, along with screenshots of the issues, code changes, and PR status.
+
+\section*{PR 1 – Repo: AliasVault}
+
+\textbf{Issue Summary:} Fixed a bug in password encryption logic where special characters were not handled properly.  
+
+\textbf{Changes Done:} Updated the encryption module to correctly process special characters and added tests for edge cases.  
+
+\textbf{PR Status:} Merged  
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr1_issue.png}
+\caption{GitHub Issue for PR 1}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{}
+\begin{figure}
+        \centering
+        \includegraphics[width=0.75\linewidth]{}
+\begin{figure}
+            \centering
+            \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-02 at 13.52.07_703c0fbd.jpg}
+            \label{fig:placeholder}
+        \end{figure}
+                
+        \label{fig:placeholder}
+    \end{figure}
+        
+    \label{fig:placeholder}
+\end{figure}
+\caption{Merged 1}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-02 at 13.53.40_73fcf68d.jpg}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Merged 2}
+\end{figure}
+
+\section*{PR 2 – Repo: AliasVault}
+
+\textbf{Issue Summary:} Added feature to export vault entries in CSV format for backup purposes.  
+
+\textbf{Changes Done:} Implemented a new export function, updated frontend button, and added validation.  
+
+\textbf{PR Status:} Merged  
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-02 at 13.57.16_41dca933.jpg}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Merged 3}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-02 at 13.57.39_84b788e8.jpg}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Merged 4}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-02 at 13.58.06_fa88aae0.jpg}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Merged 5}
+\end{figure}
+
+\section*{PR 3 – Repo: AliasVault}
+
+\textbf{Issue Summary:} Improved UI of dashboard for mobile responsiveness.  
+
+\textbf{Changes Done:} Modified CSS and frontend components to make the dashboard mobile-friendly.  
+
+\textbf{PR Status:} Merged  
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-02 at 13.58.37_b286da6b.jpg}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Merged 6}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.38.19_d309517c.jpg}
+    \caption{PR 1}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{}
+\begin{figure}
+        \centering
+        \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.39.55_a54b14b0.jpg}
+        \caption{PR 3}
+        \centering
+        \includegraphics[width=1\linewidth]{}
+\begin{figure}
+
+            \centering
+            \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.41.07_802b7b60.jpg}
+            \caption{PR 2}
+            \label{fig:placeholder}
+        \end{figure}
+                \label{fig:placeholder}
+    \end{figure}
+    \centering
+            \includegraphics[width=1\linewidth]{}
+\begin{figure}
+                \centering
+                \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.44.18_44ede0de.jpg}
+                \caption{PR 4}
+                \label{fig:placeholder}
+            \end{figure}
+            \centering
+                \includegraphics[width=1\linewidth]{}
+\begin{figure}
+                    \centering
+                    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.45.15_ed80a869.jpg}
+                    \caption{PR 5}
+                    \label{fig:placeholder}
+                \end{figure}
+                                \caption{PR 4}
+                \label{fig:placeholder}
+            \end{figure}
+                        \caption{PR 5}
+            \label{fig:placeholder}
+        \end{figure}
+        \caption{PR 4}
+    \label{fig:placeholder}
+\end{figure}
+
+\caption{GitHub Issue for PR 1}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.39.55_66bf7e56.jpg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Files Changed in PR 3}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr3_pr.png}
+\caption{Pull Request for PR 3}
+\end{figure}
+
+\section*{PR 4 – Repo: AliasVault}
+
+\textbf{Issue Summary:} Added documentation for installation and setup of AliasVault server.  
+
+\textbf{Changes Done:} Created README sections with installation steps, screenshots, and troubleshooting tips.  
+
+\textbf{PR Status:} Merged  
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr4_issue.png}
+\caption{GitHub Issue for PR 4}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr4_code_changes.png}
+\caption{Files Changed in PR 4}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr4_pr.png}
+\caption{Pull Request for PR 4}
+\end{figure}
+
+\section*{PR 5 – Repo: AliasVault}
+
+\textbf{Issue Summary:} Fixed minor bugs in login validation and error messages.  
+
+\textbf{Changes Done:} Improved validation logic and updated error messages for clarity.  
+
+\textbf{PR Status:} Merged  
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr5_issue.png}
+\caption{GitHub Issue for PR 5}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr5_code_changes.png}
+\caption{Files Changed in PR 5}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{pr5_pr.png}
+\caption{Pull Request for PR 5}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.39.55_66bf7e56.jpg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Pull Request for PR 5}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.39.55_66bf7e56.jpg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Pull Request for PR 5}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.39.55_66bf7e56.jpg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2025-11-25 at 09.39.55_66bf7e56.jpg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Pull Request for PR 5}
+\end{figure}
+
+% ---------- 8. LinkedIn Posts ----------
+\chapter{LinkedIn Posts}
+\begin{itemize}
+    \item Self Hosting Post: \url{https://www.linkedin.com/posts/ujjwal-singh-453a5b2b8_excited-to-present-my-project-aliasvalt-at-activity-7382303832430727184-XF8k?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAExUmb8BmXShXOjRXQ8girNjnAp3bJpZ4_c}
+    \item PR Merge Post: \url{https://www.linkedin.com/posts/ujjwal-singh-453a5b2b8_hacktoberfest-opensource-codingjourney-activity-7390775835051315200-k_Va?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAExUmb8BmXShXOjRXQ8girNjnAp3bJpZ4_c}
+    \item Blog Post: \url{https://www.linkedin.com/pulse/my-journey-from-windows-linux-struggles-self-hosting-open-singh-n0lfe}
+\end{itemize}
+
+\end{document}
